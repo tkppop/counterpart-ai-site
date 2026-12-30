@@ -115,7 +115,7 @@
                     <!-- Subtle Top Pill Badge -->
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-medium text-secondary mb-6">
                         <span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
-                        AI Coordinator Agents &middot; Done For You
+                        Done-For-You AI Agent Setup
                     </div>
 
                     <!-- Hero Headline (Variant 1) -->
@@ -125,7 +125,7 @@
 
                     <!-- Hero Subhead (Variant 1) -->
                     <p id="hero-subhead" class="mt-6 text-[16px] sm:text-lg text-secondary leading-[1.6] max-w-2xl mx-auto">
-                        Coordinator agents handle the busy, repetitive tasks slowing your team down &mdash; chasing open quotes, collecting overdue invoices, auditing ad spend, and protecting your reviews. You own the accounts. We handle the setup.
+                        We help businesses set up AI coordinator agents for the repetitive tasks slowing teams down &mdash; chasing open quotes, tracking overdue invoices, reviewing ad spend, and replying to customer reviews. You own the accounts. We handle the setup.
                     </p>
 
                     <!-- Two CTA Buttons -->
@@ -147,254 +147,45 @@
 
                     <!-- Trust Micro-Line -->
                     <p class="mt-5 text-xs sm:text-[13px] text-muted flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
-                        <span>No rip-and-replace</span>
+                        <span>No new software to learn</span>
                         <span aria-hidden="true">&middot;</span>
-                        <span>Works inside your existing tools</span>
+                        <span>Built inside your existing tools</span>
                         <span aria-hidden="true">&middot;</span>
-                        <span>You approve what matters</span>
+                        <span>You own every account</span>
                     </p>
                 </div>
 
-                <!-- Interactive macOS-Style Live Activity Feed -->
-                <div class="max-w-3xl mx-auto mt-12 sm:mt-14">
-                    <div class="bg-white rounded-2xl border border-hairline shadow-window overflow-hidden">
-                        <!-- Window Header -->
-                        <div class="px-4 py-3 bg-band border-b border-hairline flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex items-center gap-3">
-                                <div class="flex items-center gap-1.5" aria-hidden="true">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-300"></span>
-                                </div>
-                                <span class="text-xs font-semibold text-midnight tracking-tight">
-                                    Counterpart &mdash; Live Activity
-                                </span>
+                <!-- Grounded Service Overview Strip -->
+                <div class="max-w-5xl mx-auto mt-14 sm:mt-16">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                        <div class="rounded-2xl bg-band border border-hairline p-6 text-left space-y-2">
+                            <div class="w-8 h-8 rounded-lg bg-white border border-hairline text-cobalt flex items-center justify-center shadow-xs">
+                                <i data-lucide="wrench" class="w-4 h-4"></i>
                             </div>
-
-                            <!-- Filter Tabs -->
-                            <div class="flex items-center gap-1 bg-surface p-0.5 rounded-lg border border-hairline/70" role="tablist" aria-label="Filter live activity">
-                                <button
-                                    type="button"
-                                    role="tab"
-                                    aria-selected="true"
-                                    data-filter="all"
-                                    class="feed-tab px-2.5 py-1 text-[11px] font-semibold rounded-md bg-white text-midnight shadow-sm transition-all"
-                                >
-                                    All
-                                </button>
-                                <button
-                                    type="button"
-                                    role="tab"
-                                    aria-selected="false"
-                                    data-filter="pending"
-                                    class="feed-tab px-2.5 py-1 text-[11px] font-medium rounded-md text-secondary hover:text-midnight transition-all inline-flex items-center gap-1.5"
-                                >
-                                    Needs Approval
-                                    <span id="feed-pending-badge" class="inline-flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full text-[10px] font-bold bg-amberBrand-soft text-amberBrand-text border border-amber-200/80">
-                                        2
-                                    </span>
-                                </button>
-                                <button
-                                    type="button"
-                                    role="tab"
-                                    aria-selected="false"
-                                    data-filter="completed"
-                                    class="feed-tab px-2.5 py-1 text-[11px] font-medium rounded-md text-secondary hover:text-midnight transition-all"
-                                >
-                                    Completed
-                                </button>
-                            </div>
+                            <h2 class="text-sm font-bold text-midnight tracking-tight">Done-for-you setup</h2>
+                            <p class="text-sm text-secondary leading-[1.6]">
+                                This is a hands-on setup service, not another dashboard to manage. We scope, configure, and connect each agent directly inside the tools you already use.
+                            </p>
                         </div>
 
-                        <!-- Feed Rows -->
-                        <div class="divide-y divide-hairline" id="live-feed-list">
-
-                            <!-- ROW 1: Billing & Collections (Needs Approval -> Expandable draft + Approve & Send) -->
-                            <div class="feed-item p-4 sm:px-5 sm:py-4 transition-colors hover:bg-band/40" id="feed-item-1" data-status="pending">
-                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                                    <div class="flex items-start gap-3 min-w-0">
-                                        <div class="w-8 h-8 rounded-lg bg-amberBrand-soft text-amberBrand flex items-center justify-center shrink-0 mt-0.5 border border-amber-200/60" id="feed-icon-1">
-                                            <i data-lucide="receipt" class="w-4 h-4"></i>
-                                        </div>
-                                        <div class="min-w-0 space-y-1">
-                                            <div class="flex items-center gap-2 flex-wrap">
-                                                <span class="text-sm font-semibold text-midnight">Billing &amp; Collections</span>
-                                                <span id="feed-pill-1" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amberBrand-soft text-amberBrand-text border border-amber-200/80">
-                                                    Needs Approval
-                                                </span>
-                                                <span class="text-[11px] text-muted">Just now</span>
-                                            </div>
-                                            <p class="text-[13px] text-secondary leading-relaxed">
-                                                Invoice #1058 ($2,450) is 15 days overdue. Checked inbox &amp; CRM: job closed, no open disputes. Draft reminder ready.
-                                            </p>
-                                            <div class="pt-1 flex flex-wrap items-center gap-2.5">
-                                                <button
-                                                    type="button"
-                                                    data-toggle-draft="draft-1"
-                                                    class="text-xs font-medium text-cobalt hover:text-cobalt-hover inline-flex items-center gap-1 focus:outline-none"
-                                                >
-                                                    <span>View draft</span>
-                                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="pl-11 sm:pl-0 shrink-0 flex items-center gap-2" id="feed-actions-1">
-                                        <button
-                                            type="button"
-                                            data-approve-feed="1"
-                                            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cobalt hover:bg-cobalt-hover text-white transition-colors shadow-xs whitespace-nowrap"
-                                        >
-                                            Approve &amp; Send
-                                        </button>
-                                    </div>
-                                    <div class="hidden pl-11 sm:pl-0 shrink-0 flex items-center gap-2" id="feed-undo-1">
-                                        <button
-                                            type="button"
-                                            data-undo-feed="1"
-                                            class="px-2.5 py-1 rounded-md text-xs font-medium text-secondary hover:text-midnight bg-surface hover:bg-zinc-200/70 transition-colors"
-                                        >
-                                            Undo
-                                        </button>
-                                    </div>
-                                </div>
-                                <!-- Expandable Draft -->
-                                <div id="draft-1" class="draft-panel pl-11" data-open="false">
-                                    <div class="draft-panel-inner">
-                                        <div class="mt-3 p-3.5 rounded-xl bg-band border border-hairline text-xs text-secondary space-y-1.5">
-                                            <div class="flex items-center justify-between text-[11px] text-muted">
-                                                <span><strong class="text-midnight font-semibold">Subject:</strong> Quick reminder &mdash; Invoice #1058</span>
-                                                <span>Via QuickBooks</span>
-                                            </div>
-                                            <p class="leading-relaxed italic text-midnight/90">
-                                                "Hi David, hope everything is working great since we wrapped up on the 14th. Quick reminder that Invoice #1058 for $2,450 is now 15 days past due. Here is the secure payment link in case it slipped past your inbox. Let us know if you have any questions!"
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
+                        <div class="rounded-2xl bg-band border border-hairline p-6 text-left space-y-2">
+                            <div class="w-8 h-8 rounded-lg bg-white border border-hairline text-cobalt flex items-center justify-center shadow-xs">
+                                <i data-lucide="workflow" class="w-4 h-4"></i>
                             </div>
+                            <h2 class="text-sm font-bold text-midnight tracking-tight">Scoped to one clear job</h2>
+                            <p class="text-sm text-secondary leading-[1.6]">
+                                Each agent is built around a single repetitive workflow&mdash;like following up on open quotes, tracking unpaid invoices, or sorting a shared inbox.
+                            </p>
+                        </div>
 
-                            <!-- ROW 2: Ad Spend Analyst (Needs Approval -> Approve Pause) -->
-                            <div class="feed-item p-4 sm:px-5 sm:py-4 transition-colors hover:bg-band/40" id="feed-item-2" data-status="pending">
-                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                                    <div class="flex items-start gap-3 min-w-0">
-                                        <div class="w-8 h-8 rounded-lg bg-amberBrand-soft text-amberBrand flex items-center justify-center shrink-0 mt-0.5 border border-amber-200/60" id="feed-icon-2">
-                                            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-                                        </div>
-                                        <div class="min-w-0 space-y-1">
-                                            <div class="flex items-center gap-2 flex-wrap">
-                                                <span class="text-sm font-semibold text-midnight">Ad Spend Analyst</span>
-                                                <span id="feed-pill-2" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amberBrand-soft text-amberBrand-text border border-amber-200/80">
-                                                    Needs Approval
-                                                </span>
-                                                <span class="text-[11px] text-muted">14m ago</span>
-                                            </div>
-                                            <p class="text-[13px] text-secondary leading-relaxed">
-                                                Meta Brand Video spiked to <span class="font-semibold text-midnight">$410/booked job</span> (target: $120). Recommend pausing ad set and shifting budget to Search.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="pl-11 sm:pl-0 shrink-0 flex items-center gap-2" id="feed-actions-2">
-                                        <button
-                                            type="button"
-                                            data-approve-feed="2"
-                                            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cobalt hover:bg-cobalt-hover text-white transition-colors shadow-xs whitespace-nowrap"
-                                        >
-                                            Approve Pause
-                                        </button>
-                                    </div>
-                                    <div class="hidden pl-11 sm:pl-0 shrink-0 flex items-center gap-2" id="feed-undo-2">
-                                        <button
-                                            type="button"
-                                            data-undo-feed="2"
-                                            class="px-2.5 py-1 rounded-md text-xs font-medium text-secondary hover:text-midnight bg-surface hover:bg-zinc-200/70 transition-colors"
-                                        >
-                                            Undo
-                                        </button>
-                                    </div>
-                                </div>
+                        <div class="rounded-2xl bg-band border border-hairline p-6 text-left space-y-2">
+                            <div class="w-8 h-8 rounded-lg bg-white border border-hairline text-cobalt flex items-center justify-center shadow-xs">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
                             </div>
-
-                            <!-- ROW 3: Sales & Quote Follow-Up (Completed) -->
-                            <div class="feed-item p-4 sm:px-5 sm:py-4 transition-colors hover:bg-band/40" data-status="completed">
-                                <div class="flex items-start justify-between gap-3">
-                                    <div class="flex items-start gap-3 min-w-0">
-                                        <div class="w-8 h-8 rounded-lg bg-emeraldBrand-soft text-emeraldBrand flex items-center justify-center shrink-0 mt-0.5">
-                                            <i data-lucide="trending-up" class="w-4 h-4"></i>
-                                        </div>
-                                        <div class="min-w-0 space-y-1">
-                                            <div class="flex items-center gap-2 flex-wrap">
-                                                <span class="text-sm font-semibold text-midnight">Sales &amp; Quote Follow-Up</span>
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emeraldBrand-soft text-emeraldBrand-text">
-                                                    Completed
-                                                </span>
-                                                <span class="text-[11px] text-muted">42m ago</span>
-                                            </div>
-                                            <p class="text-[13px] text-secondary leading-relaxed">
-                                                Followed up on open $4,200 quote (Day 2). Client replied and booked consult.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs sm:text-sm font-bold text-emeraldBrand bg-emeraldBrand-soft px-2.5 py-1 rounded-md shrink-0">
-                                        +$4,200
-                                    </span>
-                                </div>
-                            </div>
-
-                            <!-- ROW 4: Reviews & Reputation (Completed) -->
-                            <div class="feed-item p-4 sm:px-5 sm:py-4 transition-colors hover:bg-band/40" data-status="completed">
-                                <div class="flex items-start justify-between gap-3">
-                                    <div class="flex items-start gap-3 min-w-0">
-                                        <div class="w-8 h-8 rounded-lg bg-emeraldBrand-soft text-emeraldBrand flex items-center justify-center shrink-0 mt-0.5">
-                                            <i data-lucide="star" class="w-4 h-4"></i>
-                                        </div>
-                                        <div class="min-w-0 space-y-1">
-                                            <div class="flex items-center gap-2 flex-wrap">
-                                                <span class="text-sm font-semibold text-midnight">Reviews &amp; Reputation</span>
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emeraldBrand-soft text-emeraldBrand-text">
-                                                    Completed
-                                                </span>
-                                                <span class="text-[11px] text-muted">2h ago</span>
-                                            </div>
-                                            <p class="text-[13px] text-secondary leading-relaxed">
-                                                New 5-star Google review received. Compliant thank-you reply posted.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- ROW 5: Monday Morning Analyst (Completed) -->
-                            <div class="feed-item p-4 sm:px-5 sm:py-4 transition-colors hover:bg-band/40" data-status="completed">
-                                <div class="flex items-start justify-between gap-3">
-                                    <div class="flex items-start gap-3 min-w-0">
-                                        <div class="w-8 h-8 rounded-lg bg-surface text-midnight flex items-center justify-center shrink-0 mt-0.5">
-                                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                                        </div>
-                                        <div class="min-w-0 space-y-1">
-                                            <div class="flex items-center gap-2 flex-wrap">
-                                                <span class="text-sm font-semibold text-midnight">Monday Morning Analyst</span>
-                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emeraldBrand-soft text-emeraldBrand-text">
-                                                    Completed
-                                                </span>
-                                                <span class="text-[11px] text-muted">Mon 7:00 AM</span>
-                                            </div>
-                                            <p class="text-[13px] text-secondary leading-relaxed">
-                                                7:00 AM brief delivered: $18,400 in open quotes, 3 overdue invoices, 1 callback bottleneck flagged.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Empty Pending State -->
-                            <div id="feed-empty-state" class="hidden px-5 py-10 text-center">
-                                <div class="w-9 h-9 rounded-full bg-emeraldBrand-soft text-emeraldBrand flex items-center justify-center mx-auto mb-2">
-                                    <i data-lucide="check" class="w-5 h-5"></i>
-                                </div>
-                                <p class="text-sm font-semibold text-midnight">You're all caught up</p>
-                                <p class="text-xs text-muted mt-0.5">No agent actions are waiting for your approval right now.</p>
-                            </div>
+                            <h2 class="text-sm font-bold text-midnight tracking-tight">Your accounts &amp; rules</h2>
+                            <p class="text-sm text-secondary leading-[1.6]">
+                                Everything lives inside your own software accounts with your tone and review rules, so your team stays in control of what goes out.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -404,7 +195,7 @@
             <section class="py-10 bg-band border-y border-hairline px-4 sm:px-6 lg:px-8">
                 <div class="max-w-6xl mx-auto text-center">
                     <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted mb-5">
-                        Plugs into the software you already pay for
+                        Works alongside the software you already pay for
                     </p>
                     <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-zinc-500 font-semibold text-sm tracking-tight">
                         <span class="hover:text-midnight transition-colors">QuickBooks</span>
@@ -426,13 +217,13 @@
                 <div class="max-w-6xl mx-auto">
                     <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
                         <p class="text-xs font-bold uppercase tracking-[0.08em] text-cobalt">
-                            Start where it pays off fastest
+                            Common starting points
                         </p>
                         <h2 class="text-3xl sm:text-4xl font-extrabold text-midnight tracking-display">
-                            Four agents that pay for themselves first.
+                            Four agents we commonly set up first.
                         </h2>
                         <p class="text-[16px] text-secondary leading-[1.6]">
-                            Start with the single bottleneck costing you the most right now. Every agent follows your rules and checks context before acting.
+                            Start with one repetitive workflow that slows your team down. We configure the agent inside your tools and tailor it to how your business already operates.
                         </p>
                     </div>
 
@@ -448,7 +239,7 @@
                                 Looking for something else?
                             </h3>
                             <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">
-                                We also deploy Calendar &amp; Waitlist, Monday Morning Analyst, Churn Prevention, Claims &amp; Disputes, Logistics &amp; 10 more.
+                                We also set up agents for Calendar &amp; Waitlist, Monday Morning Analyst, Churn Prevention, Claims &amp; Disputes, Logistics &amp; 10 more.
                             </p>
                         </div>
                         <a
@@ -469,7 +260,7 @@
                             How It Works
                         </h2>
                         <p class="text-[16px] text-secondary leading-[1.6]">
-                            No complicated rollout. Start with one high-impact agent and expand as you see results.
+                            A straightforward setup service. Start with one focused workflow and expand only if it makes sense.
                         </p>
                     </div>
 
@@ -477,27 +268,27 @@
                         <!-- Step 01 -->
                         <div class="bg-white rounded-2xl border border-hairline p-7 shadow-card space-y-3">
                             <span class="inline-block text-xs font-bold tracking-wider text-cobalt bg-cobalt-soft px-2.5 py-1 rounded-md">01</span>
-                            <h3 class="text-lg font-bold text-midnight tracking-tight">Pinpoint the leak</h3>
+                            <h3 class="text-lg font-bold text-midnight tracking-tight">Pick one workflow</h3>
                             <p class="text-[15px] text-secondary leading-[1.6]">
-                                We look at your inbox, CRM, and books in a quick 15-minute call to pick the single repetitive task costing you the most time or money.
+                                We walk through your inbox, CRM, and billing tools on a quick 15-minute call to identify one repetitive task worth handing off.
                             </p>
                         </div>
 
                         <!-- Step 02 -->
                         <div class="bg-white rounded-2xl border border-hairline p-7 shadow-card space-y-3">
                             <span class="inline-block text-xs font-bold tracking-wider text-cobalt bg-cobalt-soft px-2.5 py-1 rounded-md">02</span>
-                            <h3 class="text-lg font-bold text-midnight tracking-tight">We build inside your accounts</h3>
+                            <h3 class="text-lg font-bold text-midnight tracking-tight">We set it up in your accounts</h3>
                             <p class="text-[15px] text-secondary leading-[1.6]">
-                                We connect and configure your first coordinator agent directly inside your own tools with your tone, guardrails, and approval rules. No new platform to learn.
+                                We configure and connect the agent directly inside your own tools using your tone, guardrails, and review rules. No new platform to learn.
                             </p>
                         </div>
 
                         <!-- Step 03 -->
                         <div class="bg-white rounded-2xl border border-hairline p-7 shadow-card space-y-3">
                             <span class="inline-block text-xs font-bold tracking-wider text-cobalt bg-cobalt-soft px-2.5 py-1 rounded-md">03</span>
-                            <h3 class="text-lg font-bold text-midnight tracking-tight">Approve by exception</h3>
+                            <h3 class="text-lg font-bold text-midnight tracking-tight">Runs with your guardrails</h3>
                             <p class="text-[15px] text-secondary leading-[1.6]">
-                                Your agent runs in the background every day. Routine work stays handled; unusual replies, big-dollar items, or complaints ping you immediately.
+                                Routine follow-ups stay organized in the background while unusual replies, sensitive requests, or exceptions get flagged for your team.
                             </p>
                         </div>
                     </div>

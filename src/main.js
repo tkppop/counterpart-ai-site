@@ -1,19 +1,16 @@
 import {
     AlertCircle,
-    BarChart3,
     Calendar,
     Check,
-    ChevronDown,
     ExternalLink,
-    FileText,
     Loader2,
     Menu,
     Plus,
-    Receipt,
     Search,
     SearchX,
-    Star,
-    TrendingUp,
+    ShieldCheck,
+    Workflow,
+    Wrench,
     X,
     createIcons,
 } from 'lucide';
@@ -30,20 +27,17 @@ const CONFIG = {
 
 const LUCIDE_ICONS = {
     AlertCircle,
-    BarChart3,
     Calendar,
     Check,
-    ChevronDown,
     ExternalLink,
-    FileText,
     Loader2,
     Menu,
     Plus,
-    Receipt,
     Search,
     SearchX,
-    Star,
-    TrendingUp,
+    ShieldCheck,
+    Workflow,
+    Wrench,
     X,
 };
 
@@ -100,7 +94,7 @@ function renderHomeFeatured() {
                         </div>
 
                         <div class="rounded-xl bg-band border border-hairline p-4 space-y-1">
-                            <h4 class="text-[11px] font-bold uppercase tracking-wider text-midnight">When it acts on its own</h4>
+                            <h4 class="text-[11px] font-bold uppercase tracking-wider text-midnight">How it works in practice</h4>
                             <p class="text-sm text-secondary leading-[1.6]">${escapeHtml(agent.acts)}</p>
                         </div>
                     </div>
@@ -112,7 +106,7 @@ function renderHomeFeatured() {
                             data-agent="${preselectValue}"
                             class="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:text-cobalt-hover transition-colors focus:outline-none"
                         >
-                            Put this agent to work <span aria-hidden="true">&rarr;</span>
+                            Set up this agent <span aria-hidden="true">&rarr;</span>
                         </button>
                     </div>
                 </article>
@@ -203,7 +197,7 @@ function renderDirectoryGrid() {
                         </div>
 
                         <div class="rounded-xl bg-band border border-hairline p-4 space-y-1">
-                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-midnight">When it acts on its own</h3>
+                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-midnight">How it works in practice</h3>
                             <p class="text-sm text-secondary leading-[1.6]">${escapeHtml(agent.acts)}</p>
                         </div>
                     </div>
@@ -306,118 +300,7 @@ function navigateToSection(sectionId) {
 }
 
 // -----------------------------------------------------------------------------
-// 3. LIVE ACTIVITY FEED INTERACTIVITY
-// -----------------------------------------------------------------------------
-let currentFeedFilter = 'all';
-
-function toggleDraft(panelId, btn) {
-    const panel = document.getElementById(panelId);
-    if (!panel) return;
-    const isOpen = panel.getAttribute('data-open') === 'true';
-    panel.setAttribute('data-open', isOpen ? 'false' : 'true');
-    const span = btn.querySelector('span');
-    const icon = btn.querySelector('svg, i');
-    if (span) span.textContent = isOpen ? 'View draft' : 'Hide draft';
-    if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
-}
-
-function updatePendingCount() {
-    const pendingItems = document.querySelectorAll('.feed-item[data-status="pending"]');
-    const badge = document.getElementById('feed-pending-badge');
-    if (badge) {
-        badge.textContent = String(pendingItems.length);
-        badge.classList.toggle('hidden', pendingItems.length === 0);
-    }
-}
-
-function applyFeedFilter() {
-    const items = document.querySelectorAll('.feed-item');
-    let visible = 0;
-    items.forEach((item) => {
-        const status = item.getAttribute('data-status');
-        const show = currentFeedFilter === 'all' || status === currentFeedFilter;
-        item.classList.toggle('hidden', !show);
-        if (show) visible++;
-    });
-
-    const empty = document.getElementById('feed-empty-state');
-    if (empty) {
-        empty.classList.toggle('hidden', !(currentFeedFilter === 'pending' && visible === 0));
-    }
-}
-
-function setFeedFilter(filter) {
-    currentFeedFilter = filter;
-    document.querySelectorAll('.feed-tab').forEach((tab) => {
-        const active = tab.getAttribute('data-filter') === filter;
-        tab.setAttribute('aria-selected', active ? 'true' : 'false');
-        if (active) {
-            tab.classList.add('bg-white', 'text-midnight', 'shadow-sm', 'font-semibold');
-            tab.classList.remove('text-secondary', 'font-medium');
-        } else {
-            tab.classList.remove('bg-white', 'text-midnight', 'shadow-sm', 'font-semibold');
-            tab.classList.add('text-secondary', 'font-medium');
-        }
-    });
-    applyFeedFilter();
-}
-
-function approveFeedItem(id) {
-    const item = document.getElementById(`feed-item-${id}`);
-    const pill = document.getElementById(`feed-pill-${id}`);
-    const iconWrap = document.getElementById(`feed-icon-${id}`);
-    const actions = document.getElementById(`feed-actions-${id}`);
-    const undo = document.getElementById(`feed-undo-${id}`);
-
-    if (!item) return;
-    item.setAttribute('data-status', 'completed');
-
-    if (pill) {
-        pill.textContent = 'Completed';
-        pill.className =
-            'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emeraldBrand-soft text-emeraldBrand-text';
-    }
-    if (iconWrap) {
-        iconWrap.className =
-            'w-8 h-8 rounded-lg bg-emeraldBrand-soft text-emeraldBrand flex items-center justify-center shrink-0 mt-0.5';
-    }
-    if (actions) actions.classList.add('hidden');
-    if (undo) undo.classList.remove('hidden');
-
-    updatePendingCount();
-    if (currentFeedFilter === 'pending') {
-        setTimeout(applyFeedFilter, 450);
-    }
-}
-
-function undoFeedItem(id) {
-    const item = document.getElementById(`feed-item-${id}`);
-    const pill = document.getElementById(`feed-pill-${id}`);
-    const iconWrap = document.getElementById(`feed-icon-${id}`);
-    const actions = document.getElementById(`feed-actions-${id}`);
-    const undo = document.getElementById(`feed-undo-${id}`);
-
-    if (!item) return;
-    item.setAttribute('data-status', 'pending');
-
-    if (pill) {
-        pill.textContent = 'Needs Approval';
-        pill.className =
-            'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amberBrand-soft text-amberBrand-text border border-amber-200/80';
-    }
-    if (iconWrap) {
-        iconWrap.className =
-            'w-8 h-8 rounded-lg bg-amberBrand-soft text-amberBrand flex items-center justify-center shrink-0 mt-0.5 border border-amber-200/60';
-    }
-    if (actions) actions.classList.remove('hidden');
-    if (undo) undo.classList.add('hidden');
-
-    updatePendingCount();
-    applyFeedFilter();
-}
-
-// -----------------------------------------------------------------------------
-// 4. FAQ ACCORDION & MOBILE MENU
+// 3. FAQ ACCORDION & MOBILE MENU
 // -----------------------------------------------------------------------------
 function toggleFaq(button) {
     const item = button.closest('.faq-item');
@@ -655,34 +538,6 @@ function bindEvents() {
 
         if (event.target.closest('[data-close-mobile]')) {
             closeMobileMenu();
-            return;
-        }
-
-        const feedTab = event.target.closest('.feed-tab[data-filter]');
-        if (feedTab) {
-            const filter = feedTab.getAttribute('data-filter');
-            if (filter) setFeedFilter(filter);
-            return;
-        }
-
-        const draftBtn = event.target.closest('[data-toggle-draft]');
-        if (draftBtn) {
-            const panelId = draftBtn.getAttribute('data-toggle-draft');
-            if (panelId) toggleDraft(panelId, draftBtn);
-            return;
-        }
-
-        const approveBtn = event.target.closest('[data-approve-feed]');
-        if (approveBtn) {
-            const id = approveBtn.getAttribute('data-approve-feed');
-            if (id) approveFeedItem(id);
-            return;
-        }
-
-        const undoBtn = event.target.closest('[data-undo-feed]');
-        if (undoBtn) {
-            const id = undoBtn.getAttribute('data-undo-feed');
-            if (id) undoFeedItem(id);
             return;
         }
 
