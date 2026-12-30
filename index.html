@@ -4,126 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Counterpart — Put AI agents to work in your company</title>
-    <meta name="description" content="Done-for-you AI coordinator agents that handle busy, repetitive follow-ups—chasing quotes, collecting overdue invoices, auditing ad spend, and protecting your reviews inside your existing tools.">
+    <meta name="description" content="Coordinator agents handle the busy, repetitive tasks slowing your team down — chasing open quotes, collecting overdue invoices, auditing ad spend, and protecting your reviews. You own the accounts. We handle the setup.">
+    <meta name="theme-color" content="#09090B">
+
+    <!-- Open Graph / Social Previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Counterpart — Put AI agents to work in your company">
+    <meta property="og:description" content="Done-for-you AI coordinator agents that chase open quotes, collect overdue invoices, audit ad spend, and protect your reviews inside your existing tools.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Counterpart — Put AI agents to work in your company">
+    <meta name="twitter:description" content="Done-for-you AI coordinator agents inside your existing tools. You own the accounts. We handle the setup.">
+
+    <!-- Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <!-- Google Font: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Tailwind Theme Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                    },
-                    colors: {
-                        midnight: '#09090B',
-                        secondary: '#52525B',
-                        muted: '#71717A',
-                        hairline: '#E4E4E7',
-                        band: '#F9FAFB',
-                        surface: '#F4F4F5',
-                        cobalt: {
-                            DEFAULT: '#2563EB',
-                            hover: '#1D4ED8',
-                            soft: '#EFF6FF',
-                            text: '#1D4ED8',
-                        },
-                        emeraldBrand: {
-                            DEFAULT: '#059669',
-                            soft: '#ECFDF5',
-                            text: '#047857',
-                        },
-                        amberBrand: {
-                            DEFAULT: '#D97706',
-                            soft: '#FFFBEB',
-                            text: '#B45309',
-                        }
-                    },
-                    letterSpacing: {
-                        display: '-0.03em',
-                        tightish: '-0.02em',
-                    },
-                    boxShadow: {
-                        'window': '0 1px 2px rgba(9, 9, 11, 0.04), 0 18px 44px -16px rgba(9, 9, 11, 0.12)',
-                        'card': '0 1px 2px rgba(9, 9, 11, 0.04)',
-                        'card-hover': '0 10px 26px -12px rgba(9, 9, 11, 0.10)',
-                        'pill': '0 8px 28px -6px rgba(9, 9, 11, 0.22)',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Lucide Icons via CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Minimal Custom Styles for Accordions & Subtle Animations -->
-    <style>
-        body {
-            background-color: #FFFFFF;
-            color: #09090B;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* Smooth FAQ accordion */
-        .faq-content {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.22s ease-out;
-        }
-        .faq-item[data-open="true"] .faq-content {
-            grid-template-rows: 1fr;
-        }
-        .faq-inner {
-            overflow: hidden;
-        }
-        .faq-icon {
-            transition: transform 0.22s ease;
-        }
-        .faq-item[data-open="true"] .faq-icon {
-            transform: rotate(45deg);
-        }
-
-        /* Smooth draft expand/collapse */
-        .draft-panel {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.2s ease-out;
-        }
-        .draft-panel[data-open="true"] {
-            grid-template-rows: 1fr;
-        }
-        .draft-panel-inner {
-            overflow: hidden;
-        }
-
-        /* Modal entrance */
-        @keyframes modalIn {
-            from { opacity: 0; transform: translateY(6px) scale(0.99); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .animate-modal-in {
-            animation: modalIn 0.18s ease-out forwards;
-        }
-
-        /* Hero subtle crossfade on A/B switch */
-        @keyframes heroFade {
-            from { opacity: 0.45; transform: translateY(2px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-hero-fade {
-            animation: heroFade 0.2s ease-out;
-        }
-    </style>
+    <!-- Compiled Tailwind CSS v4 Stylesheet -->
+    <link rel="stylesheet" href="/src/style.css">
 </head>
 <body class="bg-white text-midnight selection:bg-cobalt-soft selection:text-cobalt flex flex-col min-h-screen">
 
@@ -146,13 +47,13 @@
 
             <!-- Center: Desktop Links -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-secondary" aria-label="Primary">
-                <button type="button" onclick="navigateToSection('how-it-works')" class="nav-link hover:text-midnight transition-colors focus:outline-none focus-visible:text-midnight">
+                <button type="button" data-nav-section="how-it-works" class="nav-link hover:text-midnight transition-colors focus:outline-none focus-visible:text-midnight">
                     How It Works
                 </button>
                 <a href="#/agents" id="nav-agents-desktop" class="nav-link hover:text-midnight transition-colors focus:outline-none focus-visible:text-midnight py-1">
                     All Agents
                 </a>
-                <button type="button" onclick="navigateToSection('faq')" class="nav-link hover:text-midnight transition-colors focus:outline-none focus-visible:text-midnight">
+                <button type="button" data-nav-section="faq" class="nav-link hover:text-midnight transition-colors focus:outline-none focus-visible:text-midnight">
                     FAQ
                 </button>
             </nav>
@@ -161,7 +62,7 @@
             <div class="hidden md:flex items-center shrink-0">
                 <button
                     type="button"
-                    onclick="openBookingModal()"
+                    data-open-booking
                     class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-midnight hover:bg-zinc-800 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-midnight"
                 >
                     Book a 15-Min Call
@@ -183,14 +84,14 @@
         <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-white px-4 py-4 space-y-3 shadow-lg">
             <nav class="flex flex-col space-y-1 text-sm font-medium text-secondary">
-                <a href="#/" onclick="closeMobileMenu()" class="px-2.5 py-2 rounded-lg hover:bg-surface hover:text-midnight transition-colors">Home</a>
-                <button type="button" onclick="navigateToSection('how-it-works')" class="text-left px-2.5 py-2 rounded-lg hover:bg-surface hover:text-midnight transition-colors">How It Works</button>
-                <a href="#/agents" id="nav-agents-mobile" onclick="closeMobileMenu()" class="px-2.5 py-2 rounded-lg hover:bg-surface hover:text-midnight transition-colors">All Agents</a>
-                <button type="button" onclick="navigateToSection('faq')" class="text-left px-2.5 py-2 rounded-lg hover:bg-surface hover:text-midnight transition-colors">FAQ</button>
+                <a href="#/" data-close-mobile class="px-2.5 py-2 rounded-lg hover:bg-surface hover:text-midnight transition-colors">Home</a>
+                <button type="button" data-nav-section="how-it-works" class="text-left px-2.5 py-2 rounded-lg hover:bg-surface hover:text-midnight transition-colors">How It Works</button>
+                <a href="#/agents" id="nav-agents-mobile" data-close-mobile class="px-2.5 py-2 rounded-lg hover:bg-surface hover:text-midnight transition-colors">All Agents</a>
+                <button type="button" data-nav-section="faq" class="text-left px-2.5 py-2 rounded-lg hover:bg-surface hover:text-midnight transition-colors">FAQ</button>
             </nav>
             <button
                 type="button"
-                onclick="openBookingModal()"
+                data-open-booking
                 class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-midnight hover:bg-zinc-800 rounded-lg transition-colors"
             >
                 Book a 15-Min Call
@@ -217,21 +118,21 @@
                         AI Coordinator Agents &middot; Done For You
                     </div>
 
-                    <!-- Dynamic A/B Headline (Default: Variant 2) -->
+                    <!-- Hero Headline (Variant 1) -->
                     <h1 id="hero-headline" class="text-4xl sm:text-5xl lg:text-[60px] font-extrabold text-midnight leading-[1.07] tracking-display">
-                        Every quote chased. Every invoice paid. Zero extra headcount.
+                        Put AI agents to work in your company.
                     </h1>
 
-                    <!-- Dynamic A/B Subhead (Default: Variant 2) -->
+                    <!-- Hero Subhead (Variant 1) -->
                     <p id="hero-subhead" class="mt-6 text-[16px] sm:text-lg text-secondary leading-[1.6] max-w-2xl mx-auto">
-                        We put AI coordinator agents to work on the repetitive follow-ups your team doesn't have time for. They connect to the tools you already use and turn stalled quotes, wasted ad spend, and late invoices into collected cash.
+                        Coordinator agents handle the busy, repetitive tasks slowing your team down &mdash; chasing open quotes, collecting overdue invoices, auditing ad spend, and protecting your reviews. You own the accounts. We handle the setup.
                     </p>
 
                     <!-- Two CTA Buttons -->
                     <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
                         <button
                             type="button"
-                            onclick="openBookingModal()"
+                            data-open-booking
                             class="inline-flex items-center justify-center px-6 py-3 text-[15px] font-semibold text-white bg-cobalt hover:bg-cobalt-hover rounded-lg transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt"
                         >
                             Book a 15-Min Call
@@ -277,7 +178,6 @@
                                     role="tab"
                                     aria-selected="true"
                                     data-filter="all"
-                                    onclick="setFeedFilter('all')"
                                     class="feed-tab px-2.5 py-1 text-[11px] font-semibold rounded-md bg-white text-midnight shadow-sm transition-all"
                                 >
                                     All
@@ -287,7 +187,6 @@
                                     role="tab"
                                     aria-selected="false"
                                     data-filter="pending"
-                                    onclick="setFeedFilter('pending')"
                                     class="feed-tab px-2.5 py-1 text-[11px] font-medium rounded-md text-secondary hover:text-midnight transition-all inline-flex items-center gap-1.5"
                                 >
                                     Needs Approval
@@ -300,7 +199,6 @@
                                     role="tab"
                                     aria-selected="false"
                                     data-filter="completed"
-                                    onclick="setFeedFilter('completed')"
                                     class="feed-tab px-2.5 py-1 text-[11px] font-medium rounded-md text-secondary hover:text-midnight transition-all"
                                 >
                                     Completed
@@ -332,7 +230,7 @@
                                             <div class="pt-1 flex flex-wrap items-center gap-2.5">
                                                 <button
                                                     type="button"
-                                                    onclick="toggleDraft('draft-1', this)"
+                                                    data-toggle-draft="draft-1"
                                                     class="text-xs font-medium text-cobalt hover:text-cobalt-hover inline-flex items-center gap-1 focus:outline-none"
                                                 >
                                                     <span>View draft</span>
@@ -344,7 +242,7 @@
                                     <div class="pl-11 sm:pl-0 shrink-0 flex items-center gap-2" id="feed-actions-1">
                                         <button
                                             type="button"
-                                            onclick="approveFeedItem(1)"
+                                            data-approve-feed="1"
                                             class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cobalt hover:bg-cobalt-hover text-white transition-colors shadow-xs whitespace-nowrap"
                                         >
                                             Approve &amp; Send
@@ -353,7 +251,7 @@
                                     <div class="hidden pl-11 sm:pl-0 shrink-0 flex items-center gap-2" id="feed-undo-1">
                                         <button
                                             type="button"
-                                            onclick="undoFeedItem(1)"
+                                            data-undo-feed="1"
                                             class="px-2.5 py-1 rounded-md text-xs font-medium text-secondary hover:text-midnight bg-surface hover:bg-zinc-200/70 transition-colors"
                                         >
                                             Undo
@@ -399,7 +297,7 @@
                                     <div class="pl-11 sm:pl-0 shrink-0 flex items-center gap-2" id="feed-actions-2">
                                         <button
                                             type="button"
-                                            onclick="approveFeedItem(2)"
+                                            data-approve-feed="2"
                                             class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cobalt hover:bg-cobalt-hover text-white transition-colors shadow-xs whitespace-nowrap"
                                         >
                                             Approve Pause
@@ -408,7 +306,7 @@
                                     <div class="hidden pl-11 sm:pl-0 shrink-0 flex items-center gap-2" id="feed-undo-2">
                                         <button
                                             type="button"
-                                            onclick="undoFeedItem(2)"
+                                            data-undo-feed="2"
                                             class="px-2.5 py-1 rounded-md text-xs font-medium text-secondary hover:text-midnight bg-surface hover:bg-zinc-200/70 transition-colors"
                                         >
                                             Undo
@@ -621,7 +519,7 @@
                     <div class="divide-y divide-hairline border-y border-hairline">
                         <!-- FAQ 1: OPEN BY DEFAULT -->
                         <div class="faq-item" data-open="true">
-                            <button type="button" onclick="toggleFaq(this)" aria-expanded="true" class="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:text-cobalt">
+                            <button type="button" data-toggle-faq aria-expanded="true" class="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:text-cobalt">
                                 <span class="text-base font-semibold text-midnight">
                                     Does this replace my current team?
                                 </span>
@@ -638,7 +536,7 @@
 
                         <!-- FAQ 2 -->
                         <div class="faq-item" data-open="false">
-                            <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:text-cobalt">
+                            <button type="button" data-toggle-faq aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:text-cobalt">
                                 <span class="text-base font-semibold text-midnight">
                                     Who owns the accounts and our data?
                                 </span>
@@ -655,7 +553,7 @@
 
                         <!-- FAQ 3 -->
                         <div class="faq-item" data-open="false">
-                            <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:text-cobalt">
+                            <button type="button" data-toggle-faq aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:text-cobalt">
                                 <span class="text-base font-semibold text-midnight">
                                     Will an agent send something embarrassing to a customer?
                                 </span>
@@ -672,7 +570,7 @@
 
                         <!-- FAQ 4 -->
                         <div class="faq-item" data-open="false">
-                            <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:text-cobalt">
+                            <button type="button" data-toggle-faq aria-expanded="false" class="w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:text-cobalt">
                                 <span class="text-base font-semibold text-midnight">
                                     How long does it take to get started?
                                 </span>
@@ -702,7 +600,7 @@
                     <div class="pt-2">
                         <button
                             type="button"
-                            onclick="openBookingModal()"
+                            data-open-booking
                             class="inline-flex items-center justify-center px-6 py-3.5 text-[15px] font-semibold text-white bg-cobalt hover:bg-cobalt-hover rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-midnight focus-visible:ring-cobalt"
                         >
                             Book a 15-Min Call
@@ -742,7 +640,6 @@
                             <input
                                 type="text"
                                 id="agent-search-input"
-                                oninput="handleAgentSearch(this.value)"
                                 placeholder="Search by task, e.g. invoices, reviews, quotes, receipts..."
                                 class="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-hairline rounded-xl text-midnight placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt shadow-xs"
                             >
@@ -756,7 +653,7 @@
                 </div>
             </section>
 
-            <!-- 2. ALL 14 AGENTS GRID (WHITE) -->
+            <!-- 2. ALL 19 AGENTS GRID (WHITE) -->
             <section class="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
                 <div class="max-w-6xl mx-auto">
                     <div id="directory-agents-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -774,7 +671,7 @@
                         </div>
                         <button
                             type="button"
-                            onclick="resetDirectoryFilters()"
+                            id="reset-directory-filters-btn"
                             class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-midnight bg-white hover:bg-surface border border-hairline rounded-lg transition-colors"
                         >
                             Reset filters
@@ -796,7 +693,7 @@
                     </div>
                     <button
                         type="button"
-                        onclick="openBookingModal()"
+                        data-open-booking
                         class="inline-flex items-center justify-center px-6 py-3.5 text-[15px] font-semibold text-white bg-cobalt hover:bg-cobalt-hover rounded-lg transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-midnight focus-visible:ring-cobalt"
                     >
                         Scope a Custom Agent
@@ -831,9 +728,9 @@
             <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-secondary">
                 <a href="#/" class="hover:text-midnight transition-colors">Home</a>
                 <a href="#/agents" class="hover:text-midnight transition-colors">All Agents</a>
-                <button type="button" onclick="navigateToSection('how-it-works')" class="hover:text-midnight transition-colors">How It Works</button>
-                <button type="button" onclick="navigateToSection('faq')" class="hover:text-midnight transition-colors">FAQ</button>
-                <button type="button" onclick="openBookingModal()" class="text-cobalt hover:text-cobalt-hover font-semibold transition-colors">Book a Call</button>
+                <button type="button" data-nav-section="how-it-works" class="hover:text-midnight transition-colors">How It Works</button>
+                <button type="button" data-nav-section="faq" class="hover:text-midnight transition-colors">FAQ</button>
+                <button type="button" data-open-booking class="text-cobalt hover:text-cobalt-hover font-semibold transition-colors">Book a Call</button>
             </div>
 
             <div class="text-xs text-muted">&copy; 2026 Counterpart</div>
@@ -852,7 +749,7 @@
     >
         <div class="bg-white rounded-2xl border border-hairline shadow-2xl w-full max-w-md overflow-hidden animate-modal-in max-h-[92vh] overflow-y-auto">
             <!-- Modal Header -->
-            <div class="px-6 py-5 border-b border-hairline flex items-start justify-between gap-4 bg-band sticky top-0">
+            <div class="px-6 py-5 border-b border-hairline flex items-start justify-between gap-4 bg-band sticky top-0 z-10">
                 <div>
                     <h3 id="modal-title" class="text-lg font-bold text-midnight tracking-tight">
                         Book a 15-Min Call
@@ -863,7 +760,7 @@
                 </div>
                 <button
                     type="button"
-                    onclick="closeBookingModal()"
+                    data-close-booking
                     aria-label="Close modal"
                     class="p-1.5 rounded-lg text-muted hover:text-midnight hover:bg-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
                 >
@@ -872,13 +769,45 @@
             </div>
 
             <!-- Booking Form -->
-            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+            <form id="booking-form" class="p-6 space-y-4" novalidate>
+                <!-- Honeypot field to filter automated spam bots -->
+                <div class="hidden" aria-hidden="true">
+                    <label for="field-website">Website</label>
+                    <input type="text" id="field-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <!-- Inline Error Banner -->
+                <div
+                    id="booking-error"
+                    role="alert"
+                    class="hidden rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-xs text-red-700 space-y-2"
+                >
+                    <div class="flex items-start gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5 text-red-600"></i>
+                        <p id="booking-error-text" class="leading-relaxed"></p>
+                    </div>
+                    <div id="booking-error-fallback" class="hidden pl-6">
+                        <a
+                            id="booking-fallback-link"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 font-semibold text-red-800 underline hover:text-red-900"
+                        >
+                            <span id="booking-fallback-label">Email us directly</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+
                 <div class="space-y-1.5">
                     <label for="field-name" class="block text-xs font-semibold text-midnight">Full Name</label>
                     <input
                         type="text"
                         id="field-name"
+                        name="name"
                         required
+                        autocomplete="name"
                         placeholder="Alex Morgan"
                         class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-hairline bg-white text-midnight placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt"
                     >
@@ -889,7 +818,9 @@
                     <input
                         type="email"
                         id="field-email"
+                        name="email"
                         required
+                        autocomplete="email"
                         placeholder="alex@company.com"
                         class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-hairline bg-white text-midnight placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt"
                     >
@@ -900,7 +831,9 @@
                     <input
                         type="text"
                         id="field-company"
+                        name="company"
                         required
+                        autocomplete="organization"
                         placeholder="Acme Services"
                         class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-hairline bg-white text-midnight placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt"
                     >
@@ -910,6 +843,7 @@
                     <label for="field-agent" class="block text-xs font-semibold text-midnight">Primary Agent of Interest</label>
                     <select
                         id="field-agent"
+                        name="agent"
                         required
                         class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-hairline bg-white text-midnight focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt"
                     >
@@ -924,6 +858,7 @@
                     </label>
                     <textarea
                         id="field-note"
+                        name="note"
                         rows="2"
                         placeholder="What tools do you use or what's slowing your team down?"
                         class="w-full px-3.5 py-2 text-sm rounded-lg border border-hairline bg-white text-midnight placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt resize-none"
@@ -932,10 +867,27 @@
 
                 <button
                     type="submit"
-                    class="w-full mt-1 py-3 px-4 rounded-lg text-sm font-semibold text-white bg-cobalt hover:bg-cobalt-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt"
+                    id="booking-submit-btn"
+                    class="w-full mt-1 py-3 px-4 rounded-lg text-sm font-semibold text-white bg-cobalt hover:bg-cobalt-hover disabled:opacity-60 disabled:cursor-not-allowed transition-colors inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt"
                 >
-                    Request 15-Min Call
+                    <span id="booking-submit-label">Request 15-Min Call</span>
+                    <i data-lucide="loader-2" id="booking-submit-spinner" class="hidden w-4 h-4 animate-spin"></i>
                 </button>
+
+                <!-- Optional Direct Google Calendar Appointment Schedule Link (shown when VITE_CALENDAR_BOOKING_URL is set) -->
+                <div id="booking-direct-calendar" class="hidden pt-1 text-center">
+                    <a
+                        id="booking-direct-calendar-link"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-medium text-secondary hover:text-cobalt transition-colors"
+                    >
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                        <span>Or pick a 15-min slot directly on Google Calendar</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
             </form>
 
             <!-- Confirmation State -->
@@ -959,9 +911,22 @@
                         <span id="confirm-agent" class="font-semibold text-midnight text-right"></span>
                     </div>
                 </div>
+
+                <!-- Optional Instant Google Calendar Booking CTA -->
+                <a
+                    id="booking-success-calendar-btn"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hidden w-full py-2.5 px-4 text-sm font-semibold text-white bg-cobalt hover:bg-cobalt-hover rounded-lg transition-colors inline-flex items-center justify-center gap-2"
+                >
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    <span>Pick a 15-Min Slot Now</span>
+                </a>
+
                 <button
                     type="button"
-                    onclick="closeBookingModal()"
+                    data-close-booking
                     class="w-full py-2.5 px-4 text-sm font-semibold text-white bg-midnight hover:bg-zinc-800 rounded-lg transition-colors"
                 >
                     Close
@@ -970,757 +935,6 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- SHARED: FLOATING A/B TEST SWITCHER PILL (HOME PAGE ONLY)              -->
-    <!-- ===================================================================== -->
-    <div
-        id="ab-switcher"
-        class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-midnight text-white text-xs font-medium shadow-pill border border-zinc-800"
-        aria-label="A/B Hero Variant Switcher"
-    >
-        <span class="text-zinc-400 mr-0.5">A/B:</span>
-        <button
-            type="button"
-            id="ab-btn-1"
-            onclick="setHeroVariant('1', true)"
-            class="px-2 py-0.5 rounded-full text-zinc-300 hover:text-white transition-colors"
-        >
-            1
-        </button>
-        <span class="text-zinc-600" aria-hidden="true">|</span>
-        <button
-            type="button"
-            id="ab-btn-2"
-            onclick="setHeroVariant('2', true)"
-            class="px-2 py-0.5 rounded-full bg-cobalt text-white font-semibold transition-colors"
-        >
-            2
-        </button>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- VANILLA JAVASCRIPT: DATA, ROUTING & INTERACTIVITY                     -->
-    <!-- ===================================================================== -->
-    <script>
-        // ---------------------------------------------------------------------
-        // 1. ALL 19 COORDINATOR AGENTS (SINGLE SOURCE OF TRUTH)
-        // ---------------------------------------------------------------------
-        const CATEGORIES = [
-            'All',
-            'Revenue & Sales',
-            'Marketing & Ads',
-            'Finance & Billing',
-            'Operations & Admin',
-            'Executive & People'
-        ];
-
-        const AGENTS = [
-            // Revenue & Sales (5)
-            {
-                id: 'close-more-quotes',
-                title: 'Close More Quotes',
-                role: 'Sales & Quote Follow-Up',
-                category: 'Revenue & Sales',
-                featured: true,
-                homeBadge: 'Most Popular',
-                homeBadgeStyle: 'bg-emeraldBrand-soft text-emeraldBrand-text',
-                plate: 'Replies to new inquiries fast, follows up on open quotes, and keeps past customers from drifting away.',
-                acts: "A quote sits unanswered for 48 hours—or a regular customer goes quiet. It checks your emails and notes first to make sure there's no open complaint, then drafts a follow-up (or flags the issue for your team) before anything goes out."
-            },
-            {
-                id: 'capture-inbound-leads',
-                title: 'Capture Every Inbound Lead',
-                role: '24/7 Intake & Speed-to-Lead',
-                category: 'Revenue & Sales',
-                featured: false,
-                plate: 'Responds to webforms, texts, and inquiries in under a minute, asks qualifying questions, and books qualified consults.',
-                acts: 'A new lead comes in while your team is on the phone or asleep. It greets them warmly, collects key details, books them on your calendar, or flags urgent requests for immediate callback.'
-            },
-            {
-                id: 'win-back-customers',
-                title: 'Win Back Past Customers',
-                role: 'Lapsed-Client Reactivation',
-                category: 'Revenue & Sales',
-                featured: false,
-                plate: 'Keeps past customers and finished jobs from fading away with timely, personalized check-ins.',
-                acts: 'A past customer hits 6 or 12 months since their last visit or service. It verifies their last experience was positive and drafts a natural check-in message for your approval.'
-            },
-            {
-                id: 'catch-churn-before-it-happens',
-                title: 'Catch Churn Before It Happens',
-                role: 'Retention & Churn Prevention',
-                category: 'Revenue & Sales',
-                featured: false,
-                plate: "Watches active memberships, maintenance plans, and repeat accounts for quiet periods, billing dips, or unresolved issues—so you don't find out a customer is leaving after they cancel.",
-                acts: 'A recurring customer misses a renewal check-in or drops off for 60+ days. It checks recent emails and support notes first, then drafts a tailored save-play outreach—or alerts your team to fix an open issue before reaching out.'
-            },
-            {
-                id: 'open-doors-local-partners',
-                title: 'Open Doors With Local Partners',
-                role: 'Targeted Outbound & Partnerships',
-                category: 'Revenue & Sales',
-                featured: false,
-                plate: 'Researches high-fit local partners and referral sources—like property managers, referring offices, or commercial accounts—and manages thoughtful, personalized outreach until they reply.',
-                acts: "Each week, it prepares a small, vetted batch of targeted outreach messages in your voice (never mass spam) for your quick review, sends approved intros, and tracks polite follow-ups so warm referral relationships don't stall."
-            },
-
-            // Marketing & Ads (2)
-            {
-                id: 'stop-wasting-ad-spend',
-                title: 'Stop Wasting Ad Spend',
-                role: 'Ad Spend Analyst',
-                category: 'Marketing & Ads',
-                featured: true,
-                homeBadge: 'New',
-                homeBadgeStyle: 'bg-cobalt-soft text-cobalt-text',
-                plate: 'Matches your Google and Meta ad spend against actual booked jobs and paid invoices—not clicks or impressions—so you know which campaigns actually make money.',
-                acts: 'Every morning at 8:00 AM, it checks spend and cost-per-booked-job. If a campaign spikes past your target with no bookings, it flags it and asks if you want to pause it before another dollar burns.'
-            },
-            {
-                id: 'protect-your-reputation',
-                title: 'Protect Your Reputation',
-                role: 'Reviews & Reputation',
-                category: 'Marketing & Ads',
-                featured: true,
-                homeBadge: 'New',
-                homeBadgeStyle: 'bg-cobalt-soft text-cobalt-text',
-                plate: 'Watches Google and Yelp for new reviews, drafts timely replies in your voice, and makes sure happy customers get asked to leave one.',
-                acts: "A new review comes in. If it's 4–5 stars, it drafts a warm, privacy-safe reply for one-click approval. If it's 1–3 stars, it stays quiet and texts you immediately so you can handle it personally."
-            },
-
-            // Finance & Billing (4)
-            {
-                id: 'get-paid-faster',
-                title: 'Get Paid Faster',
-                role: 'Billing & Collections',
-                category: 'Finance & Billing',
-                featured: true,
-                homeBadge: null,
-                plate: "Tracks unpaid invoices and chases late payments so you don't have to play debt collector.",
-                acts: 'An invoice hits 15, 30, or 45 days overdue. It verifies the job is closed and dispute-free, then drafts a polite reminder with the payment link for your quick sign-off.'
-            },
-            {
-                id: 'stop-receipt-chasing',
-                title: 'Stop Receipt & Bill Chasing',
-                role: 'Expense & Vendor Auditor',
-                category: 'Finance & Billing',
-                featured: false,
-                plate: 'Tracks down missing receipts from staff and watches recurring vendor and software bills for surprises.',
-                acts: 'A card charge sits without a receipt for 48 hours—or a vendor bill jumps by more than 10% compared to last month. It texts the cardholder for a photo, or flags the price creep for you.'
-            },
-            {
-                id: 'keep-books-close-ready',
-                title: 'Keep Books Close-Ready',
-                role: 'Month-End Prep Clerk',
-                category: 'Finance & Billing',
-                featured: false,
-                plate: 'Keeps transactions categorized, flags uncoded items, and packages clean documentation for your accountant—without ever touching tax filings.',
-                acts: "Three business days before month-end, it lists every unmatched deposit and missing bill in one clean checklist so your CPA close isn't a fire drill."
-            },
-            {
-                id: 'resolve-claims-disputes-faster',
-                title: 'Resolve Claims & Disputes Faster',
-                role: 'Claims & Disputes Coordinator',
-                category: 'Finance & Billing',
-                featured: false,
-                plate: "Tracks stalled insurance claims, chargebacks, and warranty disputes, gathers missing supporting documents, and follows up on status so revenue isn't trapped in limbo.",
-                acts: 'An insurance claim or dispute sits untouched for 14 days or gets flagged for a missing form. It pulls the needed paperwork checklist, drafts the follow-up to the carrier or customer, and pings you only if a decision or escalation is required.'
-            },
-
-            // Operations & Admin (6)
-            {
-                id: 'keep-calendar-full',
-                title: 'Keep the Calendar Full',
-                role: 'After-Hours & Waitlist Desk',
-                category: 'Operations & Admin',
-                featured: false,
-                plate: 'Catches missed calls and texts after 5 PM and on weekends, and keeps your schedule full when people cancel.',
-                acts: "A client cancels with less than 24 hours' notice. It texts the top people on your waitlist to refill the slot and leaves your front desk a clean summary the next morning."
-            },
-            {
-                id: 'never-chase-a-form',
-                title: 'Never Chase a Form Again',
-                role: 'Ops & Paperwork Chaser',
-                category: 'Operations & Admin',
-                featured: false,
-                plate: 'Keeps signed agreements, intake forms, permits, and W-9s moving without your office manager nagging people.',
-                acts: "A job or appointment is 72 hours away and a required document is still missing. It sends a polite reminder and pings you only if it's still empty 24 hours out."
-            },
-            {
-                id: 'tame-shared-inbox',
-                title: 'Tame the Shared Inbox',
-                role: 'Inbox Triage & Routing',
-                category: 'Operations & Admin',
-                featured: false,
-                plate: 'Sorts crowded shared inboxes, drafts replies to routine questions, and routes requests to the right teammate.',
-                acts: 'An urgent email or frustrated customer lands in info@. It tags it high-priority, summarizes the thread, and alerts the right owner immediately instead of letting it sit unread.'
-            },
-            {
-                id: 'keep-vendors-on-schedule',
-                title: 'Keep Vendors on Schedule',
-                role: 'Vendor & Supply Coordinator',
-                category: 'Operations & Admin',
-                featured: false,
-                plate: "Tracks purchase orders, delivery ETAs, and expiring vendor certificates of insurance so jobs don't stall.",
-                acts: "A supplier misses a confirmation window or a subcontractor's insurance expires in 14 days. It sends a follow-up request and flags any at-risk schedule items."
-            },
-            {
-                id: 'keep-parts-deliveries-on-schedule',
-                title: 'Keep Parts & Deliveries on Schedule',
-                role: 'Logistics & Parts Tracking',
-                category: 'Operations & Admin',
-                featured: false,
-                plate: 'Monitors vendor purchase orders, parts shipments, and delivery windows so your field crews never show up to a job without the materials they need.',
-                acts: 'A shipment for an upcoming job is delayed past its expected window or a backorder email arrives. It flags the conflict against your schedule immediately, drafts a status check to the vendor, and alerts dispatch so you can reschedule before rolling a truck.'
-            },
-            {
-                id: 'spot-risky-contract-clauses',
-                title: 'Spot Risky Contract Clauses Early',
-                role: 'Contract Review & Triage',
-                category: 'Operations & Admin',
-                featured: false,
-                plate: 'Reads incoming vendor agreements, leases, and standard client contracts to highlight non-standard terms, auto-renewals, and hidden obligations—strictly read-only triage before you send anything to your lawyer.',
-                acts: 'A new contract lands in your inbox or folder. It extracts key dates, payment terms, and clauses that break from your normal baseline, then drops a plain-English summary in your chat flagging exactly what to double-check with counsel.'
-            },
-
-            // Executive & People (2)
-            {
-                id: 'start-monday-with-answers',
-                title: 'Start Monday with Answers',
-                role: 'Monday Morning Analyst',
-                category: 'Executive & People',
-                featured: false,
-                plate: "Pulls numbers across your inbox, scheduling tool, and books so you don't spend Sunday night hunting through spreadsheets.",
-                acts: 'Every Monday at 7:00 AM, it sends a one-page brief: what slipped last week, how much cash is stuck in open quotes or unpaid invoices, team callback rates, and the 3 decisions that actually need you.'
-            },
-            {
-                id: 'take-friction-out-of-hiring',
-                title: 'Take the Friction Out of Hiring',
-                role: 'Hiring & Onboarding Coordinator',
-                category: 'Executive & People',
-                featured: false,
-                plate: 'Screens inbound resumes against your must-have criteria, schedules interviews, and chases new-hire paperwork.',
-                acts: 'A strong candidate applies. It compares their experience to your scorecard, proposes interview times to your hiring manager, and kicks off onboarding checklists once they accept.'
-            }
-        ];
-
-        // ---------------------------------------------------------------------
-        // 2. RENDER FEATURED 4 AGENTS ON HOME & ALL 14 ON DIRECTORY
-        // ---------------------------------------------------------------------
-        function renderHomeFeatured() {
-            const container = document.getElementById('home-featured-grid');
-            if (!container) return;
-
-            // Keep exact requested order: Quotes, Ad Spend, Billing, Reviews
-            const order = ['close-more-quotes', 'stop-wasting-ad-spend', 'get-paid-faster', 'protect-your-reputation'];
-            const featured = order.map(id => AGENTS.find(a => a.id === id)).filter(Boolean);
-
-            container.innerHTML = featured.map(agent => `
-                <article class="bg-white rounded-2xl border border-hairline p-6 sm:p-7 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-5">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-surface text-secondary border border-hairline/60">
-                                ${agent.role}
-                            </span>
-                            ${agent.homeBadge ? `
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${agent.homeBadgeStyle}">
-                                    ${agent.homeBadge}
-                                </span>
-                            ` : ''}
-                        </div>
-
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-midnight tracking-tightish">
-                            ${agent.title}
-                        </h3>
-
-                        <div class="space-y-1">
-                            <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted">What it takes off your plate</h4>
-                            <p class="text-[15px] text-secondary leading-[1.6]">${agent.plate}</p>
-                        </div>
-
-                        <div class="rounded-xl bg-band border border-hairline p-4 space-y-1">
-                            <h4 class="text-[11px] font-bold uppercase tracking-wider text-midnight">When it acts on its own</h4>
-                            <p class="text-sm text-secondary leading-[1.6]">${agent.acts}</p>
-                        </div>
-                    </div>
-
-                    <div class="pt-1">
-                        <button
-                            type="button"
-                            onclick="openBookingModal('${agent.title.replace(/'/g, "\\'")} (${agent.role.replace(/'/g, "\\'")})')"
-                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:text-cobalt-hover transition-colors focus:outline-none"
-                        >
-                            Put this agent to work <span aria-hidden="true">&rarr;</span>
-                        </button>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        let activeCategory = 'All';
-        let searchQuery = '';
-
-        function renderCategoryPills() {
-            const bar = document.getElementById('category-filter-bar');
-            if (!bar) return;
-
-            bar.innerHTML = CATEGORIES.map(cat => {
-                const count = cat === 'All' ? AGENTS.length : AGENTS.filter(a => a.category === cat).length;
-                const isActive = cat === activeCategory;
-                const classes = isActive
-                    ? 'bg-midnight text-white border-midnight shadow-xs'
-                    : 'bg-white text-secondary border-hairline hover:text-midnight hover:border-zinc-300';
-                return `
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected="${isActive}"
-                        onclick="setDirectoryCategory('${cat.replace(/'/g, "\\'")}')"
-                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${classes}"
-                    >
-                        ${cat} <span class="${isActive ? 'text-zinc-300' : 'text-muted'}">(${count})</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderDirectoryGrid() {
-            const grid = document.getElementById('directory-agents-grid');
-            const emptyState = document.getElementById('directory-empty-state');
-            if (!grid || !emptyState) return;
-
-            const q = searchQuery.trim().toLowerCase();
-            const filtered = AGENTS.filter(agent => {
-                const matchesCategory = activeCategory === 'All' || agent.category === activeCategory;
-                if (!matchesCategory) return false;
-                if (!q) return true;
-                const haystack = `${agent.title} ${agent.role} ${agent.category} ${agent.plate} ${agent.acts}`.toLowerCase();
-                return haystack.includes(q);
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(agent => `
-                <article class="bg-white rounded-2xl border border-hairline p-6 sm:p-7 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between gap-5">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-surface text-midnight border border-hairline/70">
-                                    ${agent.category}
-                                </span>
-                                <span class="text-xs font-medium text-muted">${agent.role}</span>
-                            </div>
-                            ${agent.featured ? `
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cobalt-soft text-cobalt-text">
-                                    Featured
-                                </span>
-                            ` : ''}
-                        </div>
-
-                        <h2 class="text-xl font-extrabold text-midnight tracking-tightish">
-                            ${agent.title}
-                        </h2>
-
-                        <div class="space-y-1">
-                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-muted">What it takes off your plate</h3>
-                            <p class="text-[15px] text-secondary leading-[1.6]">${agent.plate}</p>
-                        </div>
-
-                        <div class="rounded-xl bg-band border border-hairline p-4 space-y-1">
-                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-midnight">When it acts on its own</h3>
-                            <p class="text-sm text-secondary leading-[1.6]">${agent.acts}</p>
-                        </div>
-                    </div>
-
-                    <div class="pt-1">
-                        <button
-                            type="button"
-                            onclick="openBookingModal('${agent.title.replace(/'/g, "\\'")} (${agent.role.replace(/'/g, "\\'")})')"
-                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:text-cobalt-hover transition-colors focus:outline-none"
-                        >
-                            Request this agent <span aria-hidden="true">&rarr;</span>
-                        </button>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        function setDirectoryCategory(cat) {
-            activeCategory = cat;
-            renderCategoryPills();
-            renderDirectoryGrid();
-        }
-
-        function handleAgentSearch(val) {
-            searchQuery = val;
-            renderDirectoryGrid();
-        }
-
-        function resetDirectoryFilters() {
-            activeCategory = 'All';
-            searchQuery = '';
-            const input = document.getElementById('agent-search-input');
-            if (input) input.value = '';
-            renderCategoryPills();
-            renderDirectoryGrid();
-        }
-
-        function populateModalAgentSelect() {
-            const select = document.getElementById('field-agent');
-            if (!select) return;
-            AGENTS.forEach(agent => {
-                const opt = document.createElement('option');
-                const label = `${agent.title} (${agent.role})`;
-                opt.value = label;
-                opt.textContent = label;
-                select.appendChild(opt);
-            });
-        }
-
-        // ---------------------------------------------------------------------
-        // 3. CLIENT-SIDE HASH ROUTER (#/ and #/agents)
-        // ---------------------------------------------------------------------
-        function renderRoute() {
-            const hash = window.location.hash || '#/';
-            const isAgentsPage = hash.startsWith('#/agents');
-
-            const homePage = document.getElementById('page-home');
-            const agentsPage = document.getElementById('page-agents');
-            const abSwitcher = document.getElementById('ab-switcher');
-            const navAgentsDesktop = document.getElementById('nav-agents-desktop');
-            const navAgentsMobile = document.getElementById('nav-agents-mobile');
-
-            if (isAgentsPage) {
-                homePage.classList.add('hidden');
-                agentsPage.classList.remove('hidden');
-                if (abSwitcher) abSwitcher.classList.add('hidden');
-                document.title = 'All Agents — Counterpart';
-                if (navAgentsDesktop) {
-                    navAgentsDesktop.classList.add('text-midnight', 'font-semibold', 'border-b-2', 'border-cobalt');
-                    navAgentsDesktop.classList.remove('text-secondary');
-                }
-                if (navAgentsMobile) {
-                    navAgentsMobile.classList.add('bg-cobalt-soft', 'text-cobalt-text', 'font-semibold');
-                }
-            } else {
-                agentsPage.classList.add('hidden');
-                homePage.classList.remove('hidden');
-                if (abSwitcher) abSwitcher.classList.remove('hidden');
-                document.title = 'Counterpart — Put AI agents to work in your company';
-                if (navAgentsDesktop) {
-                    navAgentsDesktop.classList.remove('text-midnight', 'font-semibold', 'border-b-2', 'border-cobalt');
-                    navAgentsDesktop.classList.add('text-secondary');
-                }
-                if (navAgentsMobile) {
-                    navAgentsMobile.classList.remove('bg-cobalt-soft', 'text-cobalt-text', 'font-semibold');
-                }
-            }
-
-            window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-
-        function navigateToSection(sectionId) {
-            closeMobileMenu();
-            const isAgentsPage = (window.location.hash || '#/').startsWith('#/agents');
-            if (isAgentsPage) {
-                window.location.hash = '#/';
-                setTimeout(() => {
-                    const el = document.getElementById(sectionId);
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 60);
-            } else {
-                const el = document.getElementById(sectionId);
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        window.addEventListener('hashchange', renderRoute);
-
-        // ---------------------------------------------------------------------
-        // 4. A/B HERO VARIANT SWITCHER (DEFAULT: 2)
-        // ---------------------------------------------------------------------
-        const HERO_VARIANTS = {
-            '1': {
-                headline: 'Put AI agents to work in your company.',
-                subhead: 'Coordinator agents handle the busy, repetitive tasks slowing your team down — chasing open quotes, collecting overdue invoices, auditing ad spend, and protecting your reviews. You own the accounts. We handle the setup.'
-            },
-            '2': {
-                headline: 'Every quote chased. Every invoice paid. Zero extra headcount.',
-                subhead: "We put AI coordinator agents to work on the repetitive follow-ups your team doesn't have time for. They connect to the tools you already use and turn stalled quotes, wasted ad spend, and late invoices into collected cash."
-            }
-        };
-
-        function setHeroVariant(variant, animate) {
-            const key = variant === '1' ? '1' : '2';
-            const data = HERO_VARIANTS[key];
-            const headlineEl = document.getElementById('hero-headline');
-            const subheadEl = document.getElementById('hero-subhead');
-
-            if (headlineEl) headlineEl.textContent = data.headline;
-            if (subheadEl) subheadEl.textContent = data.subhead;
-
-            if (animate && headlineEl && subheadEl) {
-                headlineEl.classList.remove('animate-hero-fade');
-                subheadEl.classList.remove('animate-hero-fade');
-                void headlineEl.offsetWidth;
-                headlineEl.classList.add('animate-hero-fade');
-                subheadEl.classList.add('animate-hero-fade');
-            }
-
-            const btn1 = document.getElementById('ab-btn-1');
-            const btn2 = document.getElementById('ab-btn-2');
-            if (btn1 && btn2) {
-                btn1.className = key === '1'
-                    ? 'px-2 py-0.5 rounded-full bg-cobalt text-white font-semibold transition-colors'
-                    : 'px-2 py-0.5 rounded-full text-zinc-300 hover:text-white transition-colors';
-                btn2.className = key === '2'
-                    ? 'px-2 py-0.5 rounded-full bg-cobalt text-white font-semibold transition-colors'
-                    : 'px-2 py-0.5 rounded-full text-zinc-300 hover:text-white transition-colors';
-            }
-        }
-
-        // ---------------------------------------------------------------------
-        // 5. LIVE ACTIVITY FEED INTERACTIVITY
-        // ---------------------------------------------------------------------
-        let currentFeedFilter = 'all';
-
-        function toggleDraft(panelId, btn) {
-            const panel = document.getElementById(panelId);
-            if (!panel) return;
-            const isOpen = panel.getAttribute('data-open') === 'true';
-            panel.setAttribute('data-open', isOpen ? 'false' : 'true');
-            const span = btn.querySelector('span');
-            const icon = btn.querySelector('svg, i');
-            if (span) span.textContent = isOpen ? 'View draft' : 'Hide draft';
-            if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
-        }
-
-        function updatePendingCount() {
-            const pendingItems = document.querySelectorAll('.feed-item[data-status="pending"]');
-            const badge = document.getElementById('feed-pending-badge');
-            if (badge) {
-                badge.textContent = pendingItems.length;
-                if (pendingItems.length === 0) {
-                    badge.classList.add('hidden');
-                } else {
-                    badge.classList.remove('hidden');
-                }
-            }
-        }
-
-        function applyFeedFilter() {
-            const items = document.querySelectorAll('.feed-item');
-            let visible = 0;
-            items.forEach(item => {
-                const status = item.getAttribute('data-status');
-                const show = currentFeedFilter === 'all' || status === currentFeedFilter;
-                item.classList.toggle('hidden', !show);
-                if (show) visible++;
-            });
-
-            const empty = document.getElementById('feed-empty-state');
-            if (empty) {
-                empty.classList.toggle('hidden', !(currentFeedFilter === 'pending' && visible === 0));
-            }
-        }
-
-        function setFeedFilter(filter) {
-            currentFeedFilter = filter;
-            document.querySelectorAll('.feed-tab').forEach(tab => {
-                const active = tab.getAttribute('data-filter') === filter;
-                tab.setAttribute('aria-selected', active ? 'true' : 'false');
-                if (active) {
-                    tab.classList.add('bg-white', 'text-midnight', 'shadow-sm', 'font-semibold');
-                    tab.classList.remove('text-secondary', 'font-medium');
-                } else {
-                    tab.classList.remove('bg-white', 'text-midnight', 'shadow-sm', 'font-semibold');
-                    tab.classList.add('text-secondary', 'font-medium');
-                }
-            });
-            applyFeedFilter();
-        }
-
-        function approveFeedItem(id) {
-            const item = document.getElementById(`feed-item-${id}`);
-            const pill = document.getElementById(`feed-pill-${id}`);
-            const iconWrap = document.getElementById(`feed-icon-${id}`);
-            const actions = document.getElementById(`feed-actions-${id}`);
-            const undo = document.getElementById(`feed-undo-${id}`);
-
-            if (!item) return;
-            item.setAttribute('data-status', 'completed');
-
-            if (pill) {
-                pill.textContent = 'Completed';
-                pill.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emeraldBrand-soft text-emeraldBrand-text';
-            }
-            if (iconWrap) {
-                iconWrap.className = 'w-8 h-8 rounded-lg bg-emeraldBrand-soft text-emeraldBrand flex items-center justify-center shrink-0 mt-0.5';
-            }
-            if (actions) actions.classList.add('hidden');
-            if (undo) undo.classList.remove('hidden');
-
-            updatePendingCount();
-            if (currentFeedFilter === 'pending') {
-                setTimeout(applyFeedFilter, 450);
-            }
-        }
-
-        function undoFeedItem(id) {
-            const item = document.getElementById(`feed-item-${id}`);
-            const pill = document.getElementById(`feed-pill-${id}`);
-            const iconWrap = document.getElementById(`feed-icon-${id}`);
-            const actions = document.getElementById(`feed-actions-${id}`);
-            const undo = document.getElementById(`feed-undo-${id}`);
-
-            if (!item) return;
-            item.setAttribute('data-status', 'pending');
-
-            if (pill) {
-                pill.textContent = 'Needs Approval';
-                pill.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amberBrand-soft text-amberBrand-text border border-amber-200/80';
-            }
-            if (iconWrap) {
-                iconWrap.className = 'w-8 h-8 rounded-lg bg-amberBrand-soft text-amberBrand flex items-center justify-center shrink-0 mt-0.5 border border-amber-200/60';
-            }
-            if (actions) actions.classList.remove('hidden');
-            if (undo) undo.classList.add('hidden');
-
-            updatePendingCount();
-            applyFeedFilter();
-        }
-
-        // ---------------------------------------------------------------------
-        // 6. FAQ ACCORDION
-        // ---------------------------------------------------------------------
-        function toggleFaq(button) {
-            const item = button.closest('.faq-item');
-            if (!item) return;
-            const isOpen = item.getAttribute('data-open') === 'true';
-            item.setAttribute('data-open', isOpen ? 'false' : 'true');
-            button.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-        }
-
-        // ---------------------------------------------------------------------
-        // 7. MOBILE MENU
-        // ---------------------------------------------------------------------
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        function closeMobileMenu() {
-            if (mobileMenu) mobileMenu.classList.add('hidden');
-            if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        }
-
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                const isHidden = mobileMenu.classList.toggle('hidden');
-                mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
-            });
-        }
-
-        // ---------------------------------------------------------------------
-        // 8. BOOKING MODAL
-        // ---------------------------------------------------------------------
-        const modal = document.getElementById('booking-modal');
-        const bookingForm = document.getElementById('booking-form');
-        const bookingSuccess = document.getElementById('booking-success');
-
-        function openBookingModal(preselectedAgent) {
-            closeMobileMenu();
-            if (!modal) return;
-
-            if (bookingForm) {
-                bookingForm.reset();
-                bookingForm.classList.remove('hidden');
-            }
-            if (bookingSuccess) bookingSuccess.classList.add('hidden');
-
-            const select = document.getElementById('field-agent');
-            if (select) {
-                select.value = preselectedAgent || 'Not sure yet — help me choose';
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-
-            setTimeout(() => {
-                const nameInput = document.getElementById('field-name');
-                if (nameInput) nameInput.focus();
-            }, 40);
-        }
-
-        function closeBookingModal() {
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        function handleBookingSubmit(event) {
-            event.preventDefault();
-            const nameVal = (document.getElementById('field-name')?.value || '').trim();
-            const emailVal = (document.getElementById('field-email')?.value || '').trim();
-            const companyVal = (document.getElementById('field-company')?.value || '').trim();
-            const agentVal = document.getElementById('field-agent')?.value || 'Not sure yet — help me choose';
-
-            document.getElementById('confirm-name').textContent = nameVal || 'there';
-            document.getElementById('confirm-email').textContent = emailVal || 'your email';
-            document.getElementById('confirm-company').textContent = companyVal || '—';
-            document.getElementById('confirm-agent').textContent = agentVal;
-
-            if (bookingForm) bookingForm.classList.add('hidden');
-            if (bookingSuccess) bookingSuccess.classList.remove('hidden');
-        }
-
-        if (modal) {
-            modal.addEventListener('click', (event) => {
-                if (event.target === modal) closeBookingModal();
-            });
-        }
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-                closeBookingModal();
-            }
-        });
-
-        // ---------------------------------------------------------------------
-        // 9. INITIALIZATION
-        // ---------------------------------------------------------------------
-        document.addEventListener('DOMContentLoaded', () => {
-            renderHomeFeatured();
-            renderCategoryPills();
-            renderDirectoryGrid();
-            populateModalAgentSelect();
-
-            // Read ?v=1 or ?v=2 query param for A/B testing
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const v = params.get('v');
-                if (v === '1' || v === '2') {
-                    setHeroVariant(v, false);
-                }
-            } catch (err) {
-                // Keep default Variant 2
-            }
-
-            // Ensure default hash if empty
-            if (!window.location.hash) {
-                window.location.hash = '#/';
-            }
-            renderRoute();
-
-            if (window.lucide) {
-                lucide.createIcons();
-            }
-        });
-    </script>
+    <script type="module" src="/src/main.js"></script>
 </body>
 </html>
