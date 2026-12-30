@@ -22,14 +22,14 @@ npm run preview
 2. Vercel auto-detects **Vite** (`npm run build` → `dist`) and automatically deploys [`api/book.js`](./api/book.js) at `/api/book`.
 3. Add environment variables in **Project Settings → Environment Variables** (see below), then redeploy.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare (Workers & Pages)
 
-1. Go to **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git** and select `tkppop/counterpart-ai-site`.
-2. Use the Vite build preset:
+1. Go to **Cloudflare Dashboard → Workers & Pages → + Create application → From Git repository → Connect GitHub** and select `tkppop/counterpart-ai-site`.
+2. Configure the build settings:
    - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-3. Cloudflare Pages automatically deploys [`functions/api/book.js`](./functions/api/book.js) at `/api/book` and applies [`public/_headers`](./public/_headers).
-4. Add environment variables in **Settings → Environment variables** (see below), then redeploy.
+   - **Deploy command:** `npx wrangler deploy`
+3. Cloudflare reads [`wrangler.jsonc`](./wrangler.jsonc), serves your Vite static assets from `dist/`, runs [`worker/index.js`](./worker/index.js) on `/api/book`, and applies [`public/_headers`](./public/_headers).
+4. Add environment variables in **Settings → Variables and Secrets** (see below), then trigger a redeploy. *(Legacy Cloudflare Pages is also supported via [`functions/api/book.js`](./functions/api/book.js).)*
 
 ## Connect Google Sheets, Gmail & Google Calendar (~2 minutes)
 
