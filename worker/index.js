@@ -49,6 +49,7 @@ async function handleBook(request, env) {
     const lead = {
         name: sanitize(body.name, 120),
         email: sanitize(body.email, 180),
+        phone: sanitize(body.phone, 40),
         company: sanitize(body.company, 160),
         agent: sanitize(body.agent, 180) || 'Not sure yet — help me choose',
         note: sanitize(body.note, 2000),

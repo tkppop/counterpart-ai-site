@@ -620,6 +620,20 @@
                 </div>
 
                 <div class="space-y-1.5">
+                    <label for="field-phone" class="block text-xs font-semibold text-midnight">
+                        Phone Number <span class="font-normal text-muted">(optional)</span>
+                    </label>
+                    <input
+                        type="tel"
+                        id="field-phone"
+                        name="phone"
+                        autocomplete="tel"
+                        placeholder="(555) 123-4567"
+                        class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-hairline bg-white text-midnight placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-cobalt/20 focus:border-cobalt"
+                    >
+                </div>
+
+                <div class="space-y-1.5">
                     <label for="field-company" class="block text-xs font-semibold text-midnight">Company Name</label>
                     <input
                         type="text"
@@ -698,6 +712,10 @@
                     <div class="flex justify-between gap-2">
                         <span class="text-muted">Company</span>
                         <span id="confirm-company" class="font-semibold text-midnight text-right"></span>
+                    </div>
+                    <div id="confirm-phone-row" class="hidden justify-between gap-2">
+                        <span class="text-muted">Phone</span>
+                        <span id="confirm-phone" class="font-semibold text-midnight text-right"></span>
                     </div>
                     <div class="flex justify-between gap-2">
                         <span class="text-muted">Focus</span>

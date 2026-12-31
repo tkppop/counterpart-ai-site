@@ -29,6 +29,7 @@ var HEADERS = [
   'Status',
   'Full Name',
   'Work Email',
+  'Phone',
   'Company',
   'Primary Agent',
   'Note',
@@ -57,7 +58,7 @@ function getOrCreateSheet_() {
     headerRange.setFontColor('#FFFFFF');
     sheet.setFrozenRows(1);
     sheet.setColumnWidths(1, HEADERS.length, 180);
-    sheet.setColumnWidth(7, 320);
+    sheet.setColumnWidth(8, 320);
   }
 
   return sheet;
@@ -87,6 +88,7 @@ function doPost(e) {
 
     var name = String(payload.name || '').trim();
     var email = String(payload.email || '').trim();
+    var phone = String(payload.phone || '').trim();
     var company = String(payload.company || '').trim();
     var agent = String(payload.agent || 'Not sure yet — help me choose').trim();
     var note = String(payload.note || '').trim();
@@ -99,7 +101,7 @@ function doPost(e) {
 
     // 1. Append lead to Google Sheets
     var sheet = getOrCreateSheet_();
-    sheet.appendRow([submittedAt, 'New', name, email, company, agent, note, sourceUrl]);
+    sheet.appendRow([submittedAt, 'New', name, email, phone, company, agent, note, sourceUrl]);
 
     // 2. Notify owner via Gmail
     var ownerEmail =
@@ -114,6 +116,7 @@ function doPost(e) {
         '',
         'Name:           ' + name,
         'Work Email:     ' + email,
+        'Phone:          ' + (phone || '—'),
         'Company:        ' + company,
         'Primary Agent:  ' + agent,
         'Note:           ' + (note || '—'),

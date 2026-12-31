@@ -378,7 +378,7 @@ function showBookingError(message, payload) {
                 `15-Min Call Request — ${payload.company || payload.name}`
             );
             const body = encodeURIComponent(
-                `Name: ${payload.name}\nEmail: ${payload.email}\nCompany: ${payload.company}\nPrimary Agent: ${payload.agent}\nNote: ${payload.note || '—'}`
+                `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || '—'}\nCompany: ${payload.company}\nPrimary Agent: ${payload.agent}\nNote: ${payload.note || '—'}`
             );
             fallbackLink.href = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${body}`;
             fallbackLabel.textContent = `Email ${CONFIG.contactEmail} directly`;
@@ -449,6 +449,7 @@ async function handleBookingSubmit(event) {
     const payload = {
         name: (document.getElementById('field-name')?.value || '').trim(),
         email: (document.getElementById('field-email')?.value || '').trim(),
+        phone: (document.getElementById('field-phone')?.value || '').trim(),
         company: (document.getElementById('field-company')?.value || '').trim(),
         agent: document.getElementById('field-agent')?.value || 'Not sure yet — help me choose',
         note: (document.getElementById('field-note')?.value || '').trim(),
@@ -494,11 +495,24 @@ async function handleBookingSubmit(event) {
         const confirmName = document.getElementById('confirm-name');
         const confirmEmail = document.getElementById('confirm-email');
         const confirmCompany = document.getElementById('confirm-company');
+        const confirmPhoneRow = document.getElementById('confirm-phone-row');
+        const confirmPhone = document.getElementById('confirm-phone');
         const confirmAgent = document.getElementById('confirm-agent');
 
         if (confirmName) confirmName.textContent = payload.name;
         if (confirmEmail) confirmEmail.textContent = payload.email;
         if (confirmCompany) confirmCompany.textContent = payload.company;
+        if (confirmPhoneRow && confirmPhone) {
+            if (payload.phone) {
+                confirmPhone.textContent = payload.phone;
+                confirmPhoneRow.classList.remove('hidden');
+                confirmPhoneRow.classList.add('flex');
+            } else {
+                confirmPhone.textContent = '';
+                confirmPhoneRow.classList.add('hidden');
+                confirmPhoneRow.classList.remove('flex');
+            }
+        }
         if (confirmAgent) confirmAgent.textContent = payload.agent;
 
         document.getElementById('booking-form')?.classList.add('hidden');
