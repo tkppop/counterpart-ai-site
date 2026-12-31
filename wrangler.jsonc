@@ -3,9 +3,18 @@
   "compatibility_date": "2026-12-30",
   "main": "./worker/index.js",
   "keep_vars": true,
+  "observability": {
+    "enabled": true
+  },
   "routes": [
     { "pattern": "counterpartfoundry.com", "custom_domain": true },
     { "pattern": "www.counterpartfoundry.com", "custom_domain": true }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "BOOKINGS_KV",
+      "id": "a5117b118de04c57974f7696393a1928"
+    }
   ],
   "assets": {
     "directory": "./dist",
